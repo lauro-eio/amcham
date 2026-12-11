@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Negociación Táctica y Empresarial — Guía del facilitador · Demo AmCham</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #f0f0eb;
+      --sidebar: #1e293b;
+      --sidebar-text: #cbd5e1;
+      --sidebar-active: #c2410c;
+      --coach: #fef3c7;
+      --coach-border: #f59e0b;
+      --trigger: #ffedd5;
+      --trigger-border: #ea580c;
+      --copy: #ecfdf5;
+      --copy-border: #10b981;
+    }
+    body { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; background: var(--bg); color: #1a1a1a; line-height: 1.6; min-height: 100vh; }
+    .layout { display: grid; grid-template-columns: 270px 1fr; min-height: 100vh; }
+    .sidebar { background: var(--sidebar); color: var(--sidebar-text); padding: 1.5rem 0; position: sticky; top: 0; height: 100vh; overflow-y: auto; display: flex; flex-direction: column; }
+    .sidebar-brand { padding: 0 1.25rem 1.25rem; border-bottom: 1px solid #334155; margin-bottom: 0.75rem; }
+    .sidebar-brand .tag { font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: #94a3b8; }
+    .sidebar-brand h1 { font-size: 1rem; font-weight: 700; color: #f8fafc; margin-top: 0.25rem; }
+    .sidebar-brand .total { font-size: 0.75rem; color: #64748b; margin-top: 0.35rem; }
+    .coach-links { padding: 0 1.25rem 1rem; border-bottom: 1px solid #334155; margin-bottom: 0.5rem; }
+    .coach-links a { display: block; font-size: 0.75rem; color: #fdba74; text-decoration: none; margin-bottom: 0.35rem; }
+    .coach-links a:hover { text-decoration: underline; }
+    .step-nav { list-style: none; flex: 1; }
+    .step-nav button { width: 100%; display: block; text-align: left; padding: 0.6rem 1.25rem; background: none; border: none; border-left: 3px solid transparent; cursor: pointer; font-family: inherit; color: var(--sidebar-text); font-size: 0.8rem; transition: background 0.15s; }
+    .step-nav button:hover { background: #334155; }
+    .step-nav button.active { background: #334155; border-left-color: var(--sidebar-active); color: #f8fafc; }
+    .step-nav .step-num { font-size: 0.62rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: #64748b; display: block; }
+    .step-nav button.active .step-num { color: #fdba74; }
+    .step-nav .step-title { font-weight: 600; display: block; margin-top: 0.15rem; }
+    .step-nav .step-dur { font-size: 0.68rem; color: #64748b; display: block; margin-top: 0.1rem; }
+    .progress-bar-wrap { padding: 1rem 1.25rem 0; border-top: 1px solid #334155; margin-top: auto; }
+    .progress-label { font-size: 0.7rem; color: #64748b; margin-bottom: 0.4rem; }
+    .progress-bar { height: 4px; background: #334155; border-radius: 2px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--sidebar-active); border-radius: 2px; transition: width 0.3s ease; }
+    main { padding: 2rem 2.5rem 3rem; max-width: 880px; }
+    .step-panel { display: none; }
+    .step-panel.active { display: block; }
+    .panel-header { margin-bottom: 1.25rem; padding-bottom: 1.25rem; border-bottom: 2px solid #e5e7eb; }
+    .panel-header .block-tag { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: #6b7280; }
+    .panel-header h2 { font-size: clamp(1.3rem, 3vw, 1.7rem); font-weight: 700; margin-top: 0.3rem; letter-spacing: -0.02em; }
+    .panel-header .meta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.6rem; }
+    .meta-pill { font-size: 0.75rem; font-weight: 500; background: #e5e7eb; color: #374151; padding: 0.2rem 0.6rem; border-radius: 999px; }
+    .deck-sync { display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem 1rem; background: #1e293b; color: #e2e8f0; border-radius: 10px; padding: 0.85rem 1.1rem; margin-bottom: 1.35rem; font-size: 0.88rem; }
+    .deck-sync .deck-sync-label { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #fdba74; }
+    .deck-sync .deck-sync-slides { font-family: ui-monospace, monospace; font-weight: 700; font-size: 1.05rem; color: #fff; }
+    .deck-sync .deck-sync-titles { flex: 1; min-width: 12rem; font-size: 0.82rem; color: #94a3b8; line-height: 1.4; }
+    .deck-sync a { color: #fdba74; font-size: 0.75rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+    .deck-sync a:hover { text-decoration: underline; }
+    .alert-coach { background: var(--coach); border: 1px solid var(--coach-border); border-left: 4px solid var(--coach-border); border-radius: 8px; padding: 1rem 1.15rem; margin-bottom: 1.5rem; font-size: 0.88rem; }
+    .alert-coach strong { display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: #92400e; margin-bottom: 0.35rem; }
+    .alert-local { display: none; background: #fee2e2; border: 1px solid #f87171; border-left: 4px solid #dc2626; border-radius: 8px; padding: 0.85rem 1.1rem; margin-bottom: 1.25rem; font-size: 0.85rem; color: #7f1d1d; }
+    .is-local .alert-local { display: block; }
+    .legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; font-size: 0.8rem; color: #374151; margin-bottom: 1.5rem; }
+    .legend span::before { content: ""; display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 3px; margin-right: 0.35rem; vertical-align: -0.1rem; }
+    .legend .l-say::before { background: #fff; border: 1px solid #d1d5db; border-left: 3px solid #c2410c; }
+    .legend .l-anchor::before { background: var(--trigger); border: 1px solid var(--trigger-border); }
+    .legend .l-chat::before { background: var(--copy); border: 1px solid var(--copy-border); }
+    .legend .l-stage::before { background: transparent; border: 1px dashed #9ca3af; }
+    .slide-cue { display: flex; align-items: center; gap: 0.5rem; margin: 1.6rem 0 0.6rem; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #c2410c; }
+    .slide-cue::before { content: ""; flex: 0 0 1.25rem; height: 2px; background: #fdba74; }
+    .slide-cue span { font-family: ui-monospace, monospace; background: #fff7ed; border: 1px solid #fed7aa; border-radius: 999px; padding: 0.2rem 0.55rem; }
+    .slide-cue em { font-style: normal; color: #9ca3af; font-weight: 600; }
+    .say { background: #fff; border: 1px solid #e5e7eb; border-left: 3px solid #c2410c; border-radius: 8px; padding: 0.8rem 1rem; margin-bottom: 0.65rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+    .say .say-label { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #9a3412; margin-bottom: 0.3rem; }
+    .say p { font-size: 0.95rem; color: #1f2937; line-height: 1.65; }
+    .say p + p { margin-top: 0.5rem; }
+    .stage { font-size: 0.84rem; color: #4b5563; font-style: italic; border: 1px dashed #cbd5e1; border-radius: 6px; padding: 0.45rem 0.75rem; margin-bottom: 0.65rem; }
+    .trigger-box { background: var(--trigger); border: 1px solid var(--trigger-border); border-radius: 8px; padding: 0.85rem 1.15rem; margin-bottom: 0.65rem; }
+    .trigger-box .trigger-label { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #c2410c; margin-bottom: 0.3rem; }
+    .trigger-box p { font-size: 1.05rem; font-weight: 600; color: #7c2d12; }
+    .copy-block { background: var(--copy); border: 1px solid var(--copy-border); border-radius: 8px; padding: 0.8rem 1rem; margin-bottom: 0.65rem; }
+    .copy-block .copy-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem; gap: 0.5rem; }
+    .copy-block .copy-time { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #047857; }
+    .copy-block .copy-btn { font-size: 0.7rem; font-weight: 600; background: #10b981; color: #fff; border: none; border-radius: 4px; padding: 0.25rem 0.55rem; cursor: pointer; font-family: inherit; }
+    .copy-block .copy-btn:hover { background: #059669; }
+    .copy-block .copy-btn.copied { background: #6b7280; }
+    .copy-block p { font-size: 0.88rem; color: #064e3b; line-height: 1.55; white-space: pre-line; }
+    .late { background: #f3f4f6; border-radius: 8px; padding: 0.8rem 1rem; margin-top: 1.5rem; font-size: 0.86rem; color: #374151; }
+    .late strong { display: block; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: #6b7280; margin-bottom: 0.25rem; }
+    .section { margin: 1.5rem 0 1.25rem; }
+    .section h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.65rem; color: #111827; }
+    details.ref { background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 0.75rem 1rem; margin-top: 1.25rem; }
+    details.ref summary { cursor: pointer; font-weight: 600; font-size: 0.9rem; color: #111827; }
+    details.ref[open] summary { margin-bottom: 0.75rem; }
+    .obj-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.05); }
+    .obj-table th { background: #f3f4f6; text-align: left; padding: 0.65rem 0.75rem; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.04em; color: #6b7280; }
+    .obj-table td { padding: 0.7rem 0.75rem; border-top: 1px solid #e5e7eb; vertical-align: top; color: #374151; line-height: 1.45; }
+    .nav-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 2.5rem; padding-top: 1.25rem; border-top: 2px solid #e5e7eb; }
+    .nav-btn { font-family: inherit; font-size: 0.88rem; font-weight: 600; padding: 0.6rem 1.25rem; border-radius: 8px; cursor: pointer; border: none; }
+    .nav-btn.prev { background: #e5e7eb; color: #374151; }
+    .nav-btn.prev:hover { background: #d1d5db; }
+    .nav-btn.prev:disabled { opacity: 0.4; cursor: not-allowed; }
+    .nav-btn.next { background: #c2410c; color: #fff; }
+    .nav-btn.next:hover { background: #9a3412; }
+    .step-counter { font-size: 0.8rem; color: #6b7280; }
+    ul.tight, ol.tight { padding-left: 1.2rem; font-size: 0.9rem; color: #374151; }
+    ul.tight li, ol.tight li { margin-bottom: 0.4rem; }
+    code { font-size: 0.85em; background: #e5e7eb; padding: 0.1rem 0.35rem; border-radius: 4px; }
+    @media (max-width: 768px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: relative; height: auto; }
+      .step-nav { display: flex; overflow-x: auto; }
+      .step-nav li { flex-shrink: 0; }
+      .step-nav button { width: auto; min-width: 130px; border-left: none; border-bottom: 3px solid transparent; }
+      .step-nav button.active { border-bottom-color: var(--sidebar-active); border-left: none; }
+      .progress-bar-wrap { display: none; }
+      main { padding: 1.25rem 1rem 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="tag">Solo facilitador · 2ª pantalla</span>
+        <h1>Negociación Táctica y Empresarial</h1>
+        <p class="total">Nivel 3 · Mediación Interfuncional<br>Demo AmCham · 60 min · en línea</p>
+      </div>
+      <div class="coach-links">
+        <a href="deck.html" target="_blank" rel="noopener">Deck (proyectar) →</a>
+        <a href="roles/rol-a.html" target="_blank" rel="noopener">Ficha Rol A · Comercial →</a>
+        <a href="roles/rol-b.html" target="_blank" rel="noopener">Ficha Rol B · Operaciones →</a>
+        <a href="roles/observador.html" target="_blank" rel="noopener">Ficha Observador →</a>
+      </div>
+      <ol class="step-nav" id="stepNav">
+        <li><button type="button" data-step="0" class="active"><span class="step-num">Paso 0</span><span class="step-title">Pre-sala</span><span class="step-dur">−30 min</span></button></li>
+        <li><button type="button" data-step="1"><span class="step-num">Paso 1 · slides 1–3</span><span class="step-title">Apertura y termómetro</span><span class="step-dur">00:00 – 00:05</span></button></li>
+        <li><button type="button" data-step="2"><span class="step-num">Paso 2 · slides 4–12</span><span class="step-title">Los 4 pilares</span><span class="step-dur">00:05 – 00:17</span></button></li>
+        <li><button type="button" data-step="3"><span class="step-num">Paso 3 · slide 13</span><span class="step-title">Dilema</span><span class="step-dur">00:17 – 00:20</span></button></li>
+        <li><button type="button" data-step="4"><span class="step-num">Paso 4 · slides 14–15</span><span class="step-title">Caso y salas</span><span class="step-dur">00:20 – 00:23</span></button></li>
+        <li><button type="button" data-step="5"><span class="step-num">Paso 5 · slide 16</span><span class="step-title">Simulación en salas</span><span class="step-dur">00:23 – 00:41</span></button></li>
+        <li><button type="button" data-step="6"><span class="step-num">Paso 6 · slides 17–19</span><span class="step-title">Análisis del ejercicio</span><span class="step-dur">00:41 – 00:50</span></button></li>
+        <li><button type="button" data-step="7"><span class="step-num">Paso 7 · slide 20</span><span class="step-title">Compromiso</span><span class="step-dur">00:50 – 00:53</span></button></li>
+        <li><button type="button" data-step="8"><span class="step-num">Paso 8 · slides 21–24</span><span class="step-title">Egregor y cierre</span><span class="step-dur">00:53 – 01:00</span></button></li>
+      </ol>
+      <div class="progress-bar-wrap">
+        <p class="progress-label" id="progressLabel">Paso 1 de 9</p>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:11.1%"></div></div>
+      </div>
+    </aside>
+
+    <main>
+      <div class="alert-local">
+        <strong>Estás abriendo esta guía como archivo local.</strong> Los enlaces de las fichas que se copian desde aquí no funcionarán para los participantes. Publica el sitio y abre esta guía desde la URL pública antes de la sesión.
+      </div>
+
+      <!-- PASO 0 -->
+      <section class="step-panel active" data-step="0">
+        <header class="panel-header">
+          <span class="block-tag">Paso 0 · antes de abrir</span>
+          <h2>Pre-sala</h2>
+          <div class="meta"><span class="meta-pill">−30 minutos</span><span class="meta-pill">No proyectar esta guía</span></div>
+        </header>
+
+        <div class="deck-sync">
+          <div><div class="deck-sync-label">Deck</div><div class="deck-sync-slides">Listo en slide 1</div></div>
+          <div class="deck-sync-titles">Abre el deck en pantalla completa y no avances hasta el paso 1. El contador del pie del deck es el número de slide.</div>
+          <a href="deck.html" target="_blank" rel="noopener">Abrir deck →</a>
+        </div>
+
+        <div class="alert-coach">
+          <strong>Cómo leer esta guía</strong>
+          Esta guía es tu segunda pantalla; los participantes solo ven el deck. Cada vez que veas <strong>→ Deck slide N</strong>, avanza el deck a ese número. Los bloques se distinguen así:
+        </div>
+        <div class="legend">
+          <span class="l-say">Guion: se lee en voz alta</span>
+          <span class="l-anchor">Frase ancla: lento, y silencio después</span>
+          <span class="l-chat">Se pega en el chat o como aviso a salas</span>
+          <span class="l-stage">Acción tuya, no se dice</span>
+        </div>
+
+        <div class="say">
+          <p class="say-label">Intención del día · para ti</p>
+          <p>Hoy no das un curso. Haces que gerentes de distintas empresas vivan, en una hora, el momento en que una negociación entre áreas se destraba. La venta es la experiencia: los últimos siete minutos solo le ponen nombre. No menciones clientes por nombre y no vendas antes del minuto 53.</p>
+        </div>
+
+        <div class="section">
+          <h3>Checklist técnico</h3>
+          <ul class="tight">
+            <li>Sitio publicado y las tres fichas probadas desde una ventana de incógnito (celular incluido). Abre <strong>esta guía desde la URL pública</strong>: así el mensaje de roles del paso 4 se copia con los enlaces correctos.</li>
+            <li>Salas de grupos habilitadas. <strong>Zoom:</strong> Breakout Rooms → asignar automáticamente, permitir que los participantes regresen, cuenta regresiva de cierre de 60 s. <strong>Teams:</strong> Salas de grupo → crear salas automáticas; los avisos se envían con «Hacer un anuncio».</li>
+            <li>Co-anfitrión (ideal): maneja salas y chat mientras tú facilitas.</li>
+            <li>Chat abierto para que todos escriban a todos.</li>
+            <li>Comparte <strong>la ventana del deck</strong>, no el escritorio. Deja las notas del deck (S) cerradas: todo el guion está aquí.</li>
+            <li>Ten a mano papel y pluma: vas a anotar palabras textuales del grupo para devolvérselas en el análisis del ejercicio.</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h3>Cuántas salas abrir</h3>
+          <table class="obj-table">
+            <thead><tr><th>Participantes ÷ 3</th><th>Qué hacer</th></tr></thead>
+            <tbody>
+              <tr><td>Exacto</td><td>Todas las salas de tres.</td></tr>
+              <tr><td>Sobra 1</td><td>Una sala de cuatro, con dos observadores.</td></tr>
+              <tr><td>Sobran 2</td><td>Una sala de dos, sin observador. Al terminar se dan retroalimentación con las preguntas de la ficha del Observador.</td></tr>
+              <tr><td>Menos de 6 personas</td><td>Sin salas: dos voluntarios negocian en la sala principal y el resto observa con la ficha del Observador.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PASO 1 -->
+      <section class="step-panel" data-step="1">
+        <header class="panel-header">
+          <span class="block-tag">Paso 1 · 00:00 – 00:05</span>
+          <h2>Apertura y termómetro</h2>
+          <div class="meta"><span class="meta-pill">5 minutos</span><span class="meta-pill">Chat</span></div>
+        </header>
+
+        <div class="deck-sync">
+          <div><div class="deck-sync-label">Deck</div><div class="deck-sync-slides">Slides 1 → 3</div></div>
+          <div class="deck-sync-titles">Portada · Premisa y agenda · Termómetro (timer 2′)</div>
+        </div>
+
+        <div class="alert-coach">
+          <strong>Coach</strong>
+          Arranca puntual aunque falte gente. Energía alta y frases cortas: en línea, los dos primeros minutos deciden si la gente prende la cámara.
+        </div>
+
+        <p class="slide-cue"><span>→ Deck slide 1</span> Portada <em>· ~1′</em></p>
+        <div class="say">
+          <p class="say-label">Guion · bienvenida</p>
+          <p>Buenas tardes y bienvenidos. Soy [tu nombre], de Egregor. Durante la próxima hora no les voy a hablar de negociación: la van a vivir.</p>
+          <p>Les pido dos cosas: cámara encendida si pueden, y el chat abierto, porque lo vamos a usar mucho.</p>
+        </div>
+
+        <p class="slide-cue"><span>→ Deck slide 2</span> Premisa y agenda <em>· ~1′</em></p>
+        <div class="say">
+          <p class="say-label">Guion · premisa</p>
+          <p>Afuera negociamos con clientes y proveedores, y para eso nos preparamos. Adentro negociamos todos los días con otras áreas —capacidad, presupuesto, gente, fechas— y casi nunca nos preparamos.</p>
+          <p>Ahí nadie depende de nadie, todos dependen de todos, y cada área tiene un indicador distinto. Ahí se pierde más valor del que creemos.</p>
+        </div>
+        <div class="say">
+          <p class="say-label">Guion · agenda</p>
+          <p>La hora va así: un termómetro rápido en el chat; los cuatro pilares del método con un dilema corto; veinte minutos de simulación en salas de tres; y al final, el análisis del ejercicio, un compromiso y cómo trabajamos este programa.</p>
+        </div>
+
+        <p class="slide-cue"><span>→ Deck slide 3</span> Termómetro <em>· timer 2′</em></p>
+        <div class="say">
+          <p class="say-label">Guion · lanzar la pregunta</p>
+          <p>Empecemos por ustedes. Les dejo una pregunta en el chat: cuando negocian con otra área que no depende de ustedes, ¿cuánto poder sienten tener sobre el resultado? Del uno al cinco. Solo el número.</p>
+        </div>
+        <div class="copy-block">
+          <div class="copy-meta"><span class="copy-time">Chat · termómetro</span><button type="button" class="copy-btn">Copiar</button></div>
+          <p class="copy-text">Termómetro: cuando negocian con otra área que NO depende de ustedes, ¿cuánto poder sienten tener sobre el resultado? Escriban solo un número del 1 (ninguno) al 5 (total).</p>
+        </div>
+        <p class="stage">Inicia el timer de 2′ en el slide. Lee los números en voz alta conforme llegan.</p>
+        <div class="say">
+          <p class="say-label">Guion · mientras llegan</p>
+          <p>Veo un dos… otro dos… un cuatro… [nombre], un uno: interesante. Sigan llegando.</p>
+        </div>
+        <div class="say">
+          <p class="say-label">Guion · cierre del termómetro</p>
+          <p>El promedio anda en [X]. Fíjense: nadie aquí tiene autoridad sobre la otra área, y aun así todos tienen que cerrar acuerdos con ella. De eso trata esta hora.</p>
+        </div>
+
+        <div class="late"><strong>Si vas tarde</strong>Corta el timer en 1:30 y da el cierre con las respuestas que haya.</div>
+      </section>
+
+      <!-- PASO 2 -->
+      <section class="step-panel" data-step="2">
+        <header class="panel-header">
+          <span class="block-tag">Paso 2 · 00:05 – 00:17</span>
+          <h2>Los 4 pilares</h2>
+          <div class="meta"><span class="meta-pill">12 minutos</span><span class="meta-pill">~2′45″ por pilar</span></div>
+        </header>
+
+        <div class="deck-sync">
+          <div><div class="deck-sync-label">Deck</div><div class="deck-sync-slides">Slides 4 → 12</div></div>
+          <div class="deck-sync-titles">Los 4 pilares · luego, por cada pilar, un slide de pregunta y uno de cierre</div>
+        </div>
+
+        <div class="alert-coach">
+          <strong>Coach</strong>
+          Mismo ritmo en cada pilar: <strong>pregunta → silencio de 15″ → 2–3 voces → puente → frase ancla</strong>. No expliques el pilar antes de preguntar: la pregunta hace el trabajo. Di el nombre de quien habla y anota sus palabras textuales; se las devuelves en el análisis del ejercicio.
+        </div>
+
+        <p class="slide-cue"><span>→ Deck slide 4</span> Los 4 pilares <em>· ~45″</em></p>
+        <div class="say">
+          <p class="say-label">Guion · presentar el método</p>
+          <p>Este es el marco de Negociación Táctica y Empresarial, el programa de Egregor. Son cuatro pilares: separar a las personas del problema; enfocarse en intereses, no en posiciones; crear opciones de beneficio mutuo; y usar criterios objetivos, sabiendo cuál es su mejor alternativa.</p>
+          <p>No se los voy a explicar: les voy a hacer una pregunta por cada uno. Contesten en el chat o abran micrófono, como prefieran.</p>
+        </div>
+
+        <!-- Pilar 1 -->
+        <p class="slide-cue"><span>→ Deck slide 5</span> Pilar 1 · Pregunta <em>· ~1′45″</em></p>
+        <div class="say">
+          <p class="say-label">Guion · pregunta</p>
+          <p>Primer pilar. Piensen en la última vez que una negociación con otra área se estancó. Cuando lo comentaron después con su equipo, ¿hablaron más de cómo es la gente de esa área —«es que siempre dicen que no»— o del problema concreto: la capacidad, la fecha, el costo?</p>
+        </div>
+        <p class="stage">Silencio de 15″. Aguanta: en línea el silencio se siente más largo de lo que es.</p>
+        <div class="say">
+          <p class="say-label">Guion · si nadie responde</p>
+          <p>Lo planteo de otra forma: ¿cuántas veces han dicho o escuchado «es que Operaciones siempre dice que no», o «es que Ventas promete lo que no hay»?</p>
+        </div>
+        <div class="say">
+          <p class="say-label">Guion · después de 2–3 voces</p>
+          <p>Gracias, [nombre]. Fíjense en lo que pasa: cuando hablamos de la otra área, la etiqueta sustituye al problema. «Siempre dicen que no» no se puede resolver. «No hay capacidad en enero», sí.</p>
+        </div>
+
+        <p class="slide-cue"><span>→ Deck slide 6</span> Pilar 1 · Cierre <em>· ~45″</em></p>
+        <div class="trigger-box">
+          <p class="trigger-label">Frase ancla · leer lento · silencio 3″</p>
+          <p>Suave con la persona, firme con el problema.</p>
+        </div>
+        <div class="say">
+          <p class="say-label">Guion · después del silencio</p>
+          <p>Cuando el problema se pone en datos —capacidad, fecha, costo—, las dos áreas quedan del mismo lado de la mesa, mirando el mismo problema. Es lo primero que van a necesitar en la simulación.</p>
+        </div>
+
+        <!-- Pilar 2 -->
+        <p class="slide-cue"><span>→ Deck slide 7</span> Pilar 2 · Pregunta <em>· ~1′45″</em></p>
+        <div class="say">
+          <p class="say-label">Guion · pregunta</p>
+          <p>Segundo pilar. Cuando otra área les responde «imposible», ¿qué creen que está protegiendo, además de su postura? ¿Qué hay detrás de ese «no»?</p>
+        </div>
+        <p class="stage">Silencio de 15″. Anota las palabras exactas que usen.</p>
+        <div class="say">
+          <p class="say-label">Guion · si nadie responde</p>
+          <p>Piensen en su propia área. Cuando ustedes dicen «imposible», ¿qué están cuidando? ¿Un indicador con el que los van a medir? ¿Un presupuesto que ya va al límite? ¿Una auditoría? ¿Su credibilidad con su director?</p>
+        </div>
+        <div class="say">
+          <p class="say-label">Guion · después de 2–3 voces</p>
+          <p>Eso que acaban de nombrar —[repite sus palabras]— es el interés. El «imposible» es solo la posición.</p>
+        </div>
+
+        <p class="slide-cue"><span>→ Deck slide 8</span> Pilar 2 · Cierre <em>· ~1′</em></p>
+        <div class="trigger-box">
+          <p class="trigger-label">Frase ancla · leer lento · silencio 3″</p>
+          <p>La posición se discute; el interés se resuelve.</p>
+        </div>
+        <div class="say">
+          <p class="say-label">Guion · pregunta clave</p>
+          <p>Detrás de casi todo «no» hay un indicador, un presupuesto o un riesgo que alguien va a pagar. Por eso, antes de discutir la frase, pregunten por lo que hay detrás.</p>
+          <p>Les dejo una pregunta clave; la tienen en pantalla: «¿Qué tendría que pasar para que esto sí funcione para tu área?». Guárdenla: la van a usar en veinte minutos.</p>
+        </div>
+
+        <!-- Pilar 3 -->
+        <p class="slide-cue"><span>→ Deck slide 9</span> Pilar 3 · Pregunta <em>· ~1′45″</em></p>
+        <div class="say">
+          <p class="say-label">Guion · pregunta</p>
+          <p>Tercer pilar. Imaginen dos áreas peleando por el mismo recurso: una línea de producción, un equipo, un presupuesto. Si las dos quieren lo mismo, ¿qué más pueden intercambiar que no sea ese recurso? Denme ideas en el chat; entre más, mejor.</p>
+        </div>
+        <p class="stage">Silencio de 15″. Lee en voz alta cada idea conforme llega al chat.</p>
+        <div class="say">
+          <p class="say-label">Guion · si nadie responde</p>
+          <p>Les doy una para arrancar: en vez de pelear por todo el pedido, ¿y si se entrega una parte antes y otra después? ¿Qué más? ¿Quién absorbe el costo? ¿Un pronóstico firme? ¿Prioridad en el siguiente ciclo?</p>
+        </div>
+        <div class="say">
+          <p class="say-label">Guion · después de las ideas</p>
+          <p>Miren la lista que acaban de armar: [lee tres o cuatro]. Ninguna es el recurso por el que estaban peleando.</p>
+        </div>
+
+        <p class="slide-cue"><span>→ Deck slide 10</span> Pilar 3 · Cierre <em>· ~1′</em></p>
+        <div class="trigger-box">
+          <p class="trigger-label">Frase ancla · leer lento · silencio 3″</p>
+          <p>Antes de repartir, amplíen el valor disponible: ninguna concesión sin recibir una variable a cambio.</p>
+        </div>
+        <div class="say">
+          <p class="say-label">Guion · después del silencio</p>
+          <p>Partir la diferencia parece justo, pero casi siempre es rendirse a la mitad: los dos pierden algo y nadie gana nada. En pantalla tienen algunas variables; ustedes ya nombraron otras.</p>
+        </div>
+
+        <!-- Pilar 4 -->
+        <p class="slide-cue"><span>→ Deck slide 11</span> Pilar 4 · Pregunta <em>· ~1′45″</em></p>
+        <div class="say">
+          <p class="say-label">Guion · pregunta</p>
+          <p>Cuarto y último pilar. Piensen en dos reuniones con otra área. En una, cada quien llega con datos y sabe qué va a hacer si no hay acuerdo. En la otra, todos llegan a «ver qué se puede», y al final alguien le escribe un correo a la dirección. ¿Qué cambia entre una reunión y la otra?</p>
+        </div>
+        <p class="stage">Silencio de 15″.</p>
+        <div class="say">
+          <p class="say-label">Guion · si nadie responde</p>
+          <p>Les pregunto con franqueza: ¿quién ha terminado copiando al director en un correo porque nadie llegó con datos? … Eso.</p>
+        </div>
+        <div class="say">
+          <p class="say-label">Guion · después de 2–3 voces</p>
+          <p>Exacto: en la primera reunión se discuten datos; en la segunda, voluntades.</p>
+        </div>
+
+        <p class="slide-cue"><span>→ Deck slide 12</span> Pilar 4 · Cierre <em>· ~1′</em></p>
+        <div class="trigger-box">
+          <p class="trigger-label">Frase ancla · leer lento · silencio 3″</p>
+          <p>Escalar a la dirección también es una alternativa, y casi siempre la más cara.</p>
+        </div>
+        <div class="say">
+          <p class="say-label">Guion · criterios y MAAN</p>
+          <p>Dos ideas. Criterios objetivos: datos que las dos áreas aceptan como justos —capacidad real, costo por hora, historial—. Y la MAAN, su Mejor Alternativa a un Acuerdo Negociado: lo que van a hacer si no hay acuerdo, y cuánto les cuesta.</p>
+          <p>Si no conocen su alternativa, cualquier acuerdo les parece bueno… o ninguno.</p>
+        </div>
+
+        <div class="late"><strong>Si vas tarde</strong>En los pilares 3 y 4, salta la pregunta: muestra el slide de pregunta cinco segundos y lee solo la frase ancla y su guion.</div>
+
+        <details class="ref">
+          <summary>Objeciones probables · ábrelo solo si surge una</summary>
+          <table class="obj-table">
+            <thead><tr><th>Si alguien dice…</th><th>Responde…</th></tr></thead>
+            <tbody>
+              <tr><td>«En mi empresa manda la jerarquía; esto no aplica.»</td><td>«Justo por eso. Escalar es su alternativa, y tiene costo: el tiempo del director, su propia credibilidad, y el conflicto que vuelve el mes siguiente.»</td></tr>
+              <tr><td>«La otra área no comparte información.»</td><td>«Den primero un dato propio y pregunten en condicional: “¿Qué tendría que pasar para que…?”. La información se intercambia; casi nunca se regala.»</td></tr>
+              <tr><td>«Si no cedo, daño la relación.»</td><td>«Ceder sin recibir nada no cuida la relación: le enseña a la otra área que presionar funciona.»</td></tr>
+              <tr><td>«No hay tiempo para preparar cada conversación.»</td><td>«En unos minutos van a preparar una en cuatro minutos. Esa es la vara.»</td></tr>
+              <tr><td>«Esto ya lo conozco; ya tomé un curso de negociación.»</td><td>«Seguramente conocen la teoría. Lo que trabajamos aquí es aplicarla entre áreas de la misma empresa, con sus casos.»</td></tr>
+              <tr><td>«Esto es para negociar con clientes, no adentro.»</td><td>«Afuera nos preparamos; adentro improvisamos. Por eso el valor perdido está adentro.»</td></tr>
+            </tbody>
+          </table>
+        </details>
+      </section>
+
+      <!-- PASO 3 -->
+      <section class="step-panel" data-step="3">
+        <header class="panel-header">
+          <span class="block-tag">Paso 3 · 00:17 – 00:20</span>
+          <h2>Dilema: Elena y las dos exigencias</h2>
+          <div class="meta"><span class="meta-pill">3 minutos</span><span class="meta-pill">Chat 1 · 2 · 3</span></div>
+        </header>
+
+        <div class="deck-sync">
+          <div><div class="deck-sync-label">Deck</div><div class="deck-sync-slides">Slide 13</div></div>
+          <div class="deck-sync-titles">Caso breve con tres opciones</div>
+        </div>
+
+        <div class="alert-coach">
+          <strong>Coach</strong>
+          No des la respuesta: que el grupo la encuentre. Este dilema es el ensayo de lo que van a hacer en las salas.
+        </div>
+
+        <p class="slide-cue"><span>→ Deck slide 13</span> Leer el caso en voz alta <em>· ~40″</em></p>
+        <div class="say">
+          <p class="say-label">Guion · el caso</p>
+          <p>Un caso corto antes de pasar a la práctica. Elena dirige a dos jefes de área que comparten un embarque semanal. El lunes, Iván exigió que su equipo prepare la carga; Óscar exigió que su equipo firme el conteo antes de que salga. Elena anotó las dos exigencias en la bitácora y cerró el tema.</p>
+          <p>El miércoles, Óscar escribió: «La firma es para que quede registrado el andén». Nadie le preguntó cuál. El jueves: la carga está lista, sin andén y sin firma.</p>
+        </div>
+        <div class="say">
+          <p class="say-label">Guion · votar</p>
+          <p>Elena tiene tres opciones; las ven en pantalla. ¿Qué harían en su lugar? Escriban en el chat uno, dos o tres.</p>
+        </div>
+        <div class="copy-block">
+          <div class="copy-meta"><span class="copy-time">Chat · voto</span><button type="button" class="copy-btn">Copiar</button></div>
+          <p class="copy-text">Dilema de Elena: escriban 1, 2 o 3.</p>
+        </div>
+        <div class="say">
+          <p class="say-label">Guion · después del voto</p>
+          <p>Veo varios dos y algunos uno [ajusta a lo que veas]. [Nombre], usted eligió la dos: ¿por qué?</p>
+          <p>[Nombre], usted eligió la uno (o la tres): ¿qué riesgo le ve a la dos?</p>
+        </div>
+        <div class="trigger-box">
+          <p class="trigger-label">Frase ancla · leer lento · silencio 3″</p>
+          <p>Elena registró dos posiciones y nunca preguntó por el interés.</p>
+        </div>
+        <div class="say">
+          <p class="say-label">Guion · puente a la simulación</p>
+          <p>Eso es exactamente lo que van a practicar ahora, con un caso más grande.</p>
+        </div>
+
+        <div class="section">
+          <h3>Para ti · no lo leas</h3>
+          <ul class="tight">
+            <li><strong>Opción 2</strong> es la jugada de nivel gerencial: pone la necesidad en la misma página que las dos exigencias.</li>
+            <li><strong>Opción 1</strong> confunde registrar con escuchar: la firma sigue en blanco.</li>
+            <li><strong>Opción 3</strong> elimina el interés en lugar de resolverlo: el problema del andén vuelve en el siguiente embarque.</li>
+          </ul>
+        </div>
+
+        <div class="late"><strong>Si vas tarde</strong>Salta las dos voces: lee el conteo del chat y pasa directo a la frase ancla.</div>
+      </section>
+
+      <!-- PASO 4 -->
+      <section class="step-panel" data-step="4">
+        <header class="panel-header">
+          <span class="block-tag">Paso 4 · 00:20 – 00:23</span>
+          <h2>Caso y apertura de salas</h2>
+          <div class="meta"><span class="meta-pill">3 minutos</span><span class="meta-pill">Enlaces en el chat</span></div>
+        </header>
+
+        <div class="deck-sync">
+          <div><div class="deck-sync-label">Deck</div><div class="deck-sync-slides">Slides 14 → 15</div></div>
+          <div class="deck-sync-titles">El pedido adelantado (datos para todos) · Salas de tres, roles y tiempos</div>
+        </div>
+
+        <div class="alert-coach">
+          <strong>Coach</strong>
+          Lo más importante de este paso: que cada quien abra su ficha <strong>antes</strong> de que se abran las salas. Desde una sala no siempre se ve el chat principal. No menciones nada de la información privada de los roles.
+        </div>
+
+        <p class="slide-cue"><span>→ Deck slide 14</span> El pedido adelantado <em>· ~1′30″</em></p>
+        <div class="say">
+          <p class="say-label">Guion · el caso</p>
+          <p>El caso se llama «El pedido adelantado». Esto es lo que todos saben.</p>
+          <p>Un cliente clave, que representa el dieciocho por ciento de la venta anual, pide adelantar diez mil unidades: del veintiséis de febrero al quince de enero. El problema: la Línea 2 tiene mantenimiento mayor del cinco al dieciséis de enero. La Línea 1 puede fabricar el producto, pero más lento.</p>
+          <p>Y cada área se mide distinto: Comercial, por ingreso facturado en el trimestre; Operaciones, por eficiencia de planta, con un tope de horas extra.</p>
+        </div>
+        <div class="say">
+          <p class="say-label">Guion · el correo de la Directora</p>
+          <p>Una cosa más. La Directora General les escribió esto: «Resuélvanlo entre ustedes antes del viernes. No quiero que esto me llegue escalado». Es decir: escalar no es una opción.</p>
+        </div>
+
+        <p class="slide-cue"><span>→ Deck slide 15</span> Salas de tres · roles y tiempos <em>· ~1′30″</em></p>
+        <div class="say">
+          <p class="say-label">Guion · roles</p>
+          <p>Van a trabajar en salas de tres. En cada sala se ordenan por su nombre, de la A a la Z. El primero toma el Rol A: Gerente Comercial. El segundo, el Rol B: Gerente de Operaciones. El tercero es el Observador: no negocia, mide los cuatro pilares y abre la retroalimentación.</p>
+        </div>
+        <div class="say">
+          <p class="say-label">Guion · tiempos y reglas</p>
+          <p>Tienen dieciocho minutos. Cuatro para leer su ficha en silencio y preparar su mapa; diez para negociar —abre Comercial—; y cuatro para la retroalimentación.</p>
+          <p>Dos reglas: no se permite argumentar «es política de la empresa», ni escalar.</p>
+        </div>
+        <div class="say">
+          <p class="say-label">Guion · enlaces</p>
+          <p>Les dejo ahora los enlaces en el chat. Abran solo el de su rol, y ábranlo ya, antes de que los envíe a las salas. Les pido no leer la ficha de los demás: se pierde el valor del ejercicio.</p>
+        </div>
+        <div class="copy-block">
+          <div class="copy-meta"><span class="copy-time">Chat · roles</span><button type="button" class="copy-btn">Copiar</button></div>
+          <p class="copy-text">ROLES · En su sala, ordénense por nombre (A→Z). Abran SOLO su enlace:
+1º · Rol A, Comercial → {rol-a}
+2º · Rol B, Operaciones → {rol-b}
+3º · Observador → {observador}</p>
+        </div>
+        <p class="stage">Espera 30″. Luego pregunta en voz alta y abre las salas a las 00:23.</p>
+        <div class="say">
+          <p class="say-label">Guion · confirmar</p>
+          <p>¿Todos tienen su ficha abierta? Un pulgar arriba en reacciones, por favor. … Perfecto.</p>
+        </div>
+
+        <div class="late"><strong>Si vas tarde</strong>En el slide 14 lee solo el correo de la Directora: los datos completos vienen en cada ficha.</div>
+      </section>
+
+      <!-- PASO 5 -->
+      <section class="step-panel" data-step="5">
+        <header class="panel-header">
+          <span class="block-tag">Paso 5 · 00:23 – 00:41</span>
+          <h2>Simulación en salas</h2>
+          <div class="meta"><span class="meta-pill">18 minutos</span><span class="meta-pill">Avisos a todas las salas</span></div>
+        </header>
+
+        <div class="deck-sync">
+          <div><div class="deck-sync-label">Deck</div><div class="deck-sync-slides">Slide 16</div></div>
+          <div class="deck-sync-titles">Simulación en curso · timer 18′ · inicia al abrir salas</div>
+        </div>
+
+        <div class="alert-coach">
+          <strong>Coach</strong>
+          No interrumpas la negociación. Envía los avisos a la hora exacta: en diez minutos, los avisos son lo que empuja a pasar de la fecha al interés. Entre el minuto 5 y el 12, entra a 2–3 salas con cámara apagada, escucha uno o dos minutos y sal. Busca una frase textual para el análisis del ejercicio.
+        </div>
+
+        <p class="slide-cue"><span>→ Deck slide 16</span> Abrir salas · iniciar timer 18′</p>
+        <div class="say">
+          <p class="say-label">Guion · al abrir</p>
+          <p>Los mando a sus salas. Dieciocho minutos. Nos vemos aquí de regreso.</p>
+        </div>
+
+        <div class="section">
+          <h3>Avisos a todas las salas · Zoom: «Transmitir mensaje» · Teams: «Hacer un anuncio»</h3>
+          <div class="copy-block">
+            <div class="copy-meta"><span class="copy-time">Aviso · minuto 0, al abrir</span><button type="button" class="copy-btn">Copiar</button></div>
+            <p class="copy-text">Preparación (4 min): lean su ficha en silencio y llenen su mapa. Aún no hablen.</p>
+          </div>
+          <div class="copy-block">
+            <div class="copy-meta"><span class="copy-time">Aviso · minuto 4</span><button type="button" class="copy-btn">Copiar</button></div>
+            <p class="copy-text">Negociación (10 min): Comercial abre. Observador: silencio y notas.</p>
+          </div>
+          <div class="copy-block">
+            <div class="copy-meta"><span class="copy-time">Aviso · minuto 9</span><button type="button" class="copy-btn">Copiar</button></div>
+            <p class="copy-text">Mitad del tiempo. ¿Ya hablaron de intereses, o siguen en fechas y «no se puede»?</p>
+          </div>
+          <div class="copy-block">
+            <div class="copy-meta"><span class="copy-time">Aviso · minuto 13</span><button type="button" class="copy-btn">Copiar</button></div>
+            <p class="copy-text">Queda 1 minuto: cierren un acuerdo o declaren que no hay acuerdo.</p>
+          </div>
+          <div class="copy-block">
+            <div class="copy-meta"><span class="copy-time">Aviso · minuto 14</span><button type="button" class="copy-btn">Copiar</button></div>
+            <p class="copy-text">Retroalimentación (4 min): primero el Observador. Luego Operaciones le dice a Comercial si sintió que indagó sus intereses.</p>
+          </div>
+          <div class="copy-block">
+            <div class="copy-meta"><span class="copy-time">Aviso · minuto 17</span><button type="button" class="copy-btn">Copiar</button></div>
+            <p class="copy-text">1 minuto. Observadores: tengan lista la letra de su sala (A, B o C) para el chat.</p>
+          </div>
+        </div>
+
+        <div class="section">
+          <h3>Si pasa algo en una sala</h3>
+          <table class="obj-table">
+            <thead><tr><th>Si pasa esto</th><th>Haz esto</th></tr></thead>
+            <tbody>
+              <tr><td>Una sala cierra acuerdo antes del minuto 10</td><td>Entra y di: «Ahora diseñen la regla para que el próximo pedido urgente no vuelva a ser un conflicto». Es el puente al compromiso.</td></tr>
+              <tr><td>Una sala está en silencio o atorada</td><td>Una sola pregunta a Comercial: «¿Qué no sabes todavía de Operaciones?». Sal enseguida.</td></tr>
+              <tr><td>Alguien no abrió su ficha</td><td>Entra a esa sala y pega el mensaje de roles en el chat de la sala.</td></tr>
+              <tr><td>Fallan las salas</td><td>Dos voluntarios negocian en la sala principal; les envías su enlace por chat privado; el resto observa con la ficha del Observador. Mismos tiempos.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="stage">Al minuto 18: cierra las salas con 60″ de cuenta regresiva y avanza al slide 17 mientras regresan.</p>
+      </section>
+
+      <!-- PASO 6 -->
+      <section class="step-panel" data-step="6">
+        <header class="panel-header">
+          <span class="block-tag">Paso 6 · 00:41 – 00:50</span>
+          <h2>Análisis del ejercicio</h2>
+          <div class="meta"><span class="meta-pill">9 minutos</span><span class="meta-pill">El momento «ajá» es el slide 18</span></div>
+        </header>
+
+        <div class="deck-sync">
+          <div><div class="deck-sync-label">Deck</div><div class="deck-sync-slides">Slides 17 → 19</div></div>
+          <div class="deck-sync-titles">¿Qué pasó en su sala? · Lo que no estaba sobre la mesa · Tres preguntas</div>
+        </div>
+
+        <div class="alert-coach">
+          <strong>Coach</strong>
+          El clímax de la demo es el slide 18. No lo apresures: después de la pregunta, haz una pausa larga. Tono despersonalizado: se habla de salas, no de personas.
+        </div>
+
+        <p class="slide-cue"><span>→ Deck slide 17</span> ¿Qué pasó en su sala? <em>· ~2′</em></p>
+        <div class="say">
+          <p class="say-label">Guion · regreso</p>
+          <p>Bienvenidos de vuelta. Antes de comentar nada: Observadores, escriban en el chat una sola letra por su sala. A, si llegaron a un acuerdo con un paquete, con más de una variable en juego. B, si partieron la diferencia. C, si no hubo acuerdo.</p>
+        </div>
+        <div class="copy-block">
+          <div class="copy-meta"><span class="copy-time">Chat · resultado</span><button type="button" class="copy-btn">Copiar</button></div>
+          <p class="copy-text">Observadores, una letra por sala: A = acuerdo con paquete (más de una variable) · B = partieron la diferencia · C = sin acuerdo.</p>
+        </div>
+        <div class="say">
+          <p class="say-label">Guion · leer el conteo</p>
+          <p>Tenemos [número] A, [número] B y [número] C.</p>
+          <p>[Observador de una sala A], en treinta segundos: ¿qué permitió avanzar en la negociación? … Y [observador de una sala B o C]: ¿dónde se estancó?</p>
+        </div>
+
+        <p class="slide-cue"><span>→ Deck slide 18</span> Lo que no estaba sobre la mesa <em>· ~3′</em></p>
+        <div class="say">
+          <p class="say-label">Guion · revelar</p>
+          <p>Ahora les enseño lo que cada ficha tenía guardado.</p>
+          <p>Comercial pedía diez mil unidades… pero para el lanzamiento del cliente le bastaban cuatro mil. Su indicador es el trimestre, así que febrero también le contaba. Y podía absorber hasta ciento cincuenta mil pesos de costo extra.</p>
+          <p>Operaciones decía «imposible»… pero la Línea 1 podía producir cuatro mil quinientas unidades con tiempo extra, por unos ciento veinte mil pesos. Lo que no podía era pagarlo con su presupuesto, que ya iba al noventa por ciento. Y lo que más quería era un pronóstico firme.</p>
+        </div>
+        <div class="say">
+          <p class="say-label">Guion · la pregunta</p>
+          <p>¿Cuántas salas llegaron a esa información?</p>
+        </div>
+        <p class="stage">Pausa de 5″. Deja que respondan en chat o en voz alta.</p>
+        <div class="trigger-box">
+          <p class="trigger-label">Frase ancla · leer lento · silencio 3″</p>
+          <p>El acuerdo existía desde el principio. Solo aparecía si alguien preguntaba por el interés, y no por la fecha.</p>
+        </div>
+
+        <p class="slide-cue"><span>→ Deck slide 19</span> Tres preguntas <em>· ~4′</em></p>
+        <div class="say">
+          <p class="say-label">Guion · pregunta 1</p>
+          <p>Tres preguntas, una o dos voces cada una. Primera: ¿en qué momento la conversación pasó de la fecha al interés… o por qué no pasó?</p>
+        </div>
+        <div class="say">
+          <p class="say-label">Guion · pregunta 2</p>
+          <p>Segunda: ¿qué variable, distinta a la fecha o las unidades, cambió la conversación?</p>
+        </div>
+        <div class="say">
+          <p class="say-label">Guion · pregunta 3</p>
+          <p>Tercera, y a nivel gerencial es la más importante: el acuerdo que hicieron, ¿resuelve solo este pedido, o evita el próximo conflicto?</p>
+        </div>
+        <div class="say">
+          <p class="say-label">Guion · si alguien dice «en la vida real no hay tiempo para esto»</p>
+          <p>La preparación duró cuatro minutos.</p>
+        </div>
+
+        <div class="section">
+          <h3>Para ti · el acuerdo que estaba disponible</h3>
+          <ul class="tight">
+            <li>4,000–4,500 unidades por la Línea 1 antes del 16 de enero, con tiempo extra (~$120,000) <strong>cargado al pedido o a Comercial</strong> (su tope era $150,000).</li>
+            <li>El resto con la Línea 2 después del mantenimiento, en la primera semana de febrero: sigue siendo el mismo trimestre para Comercial.</li>
+            <li>Comercial da un <strong>pronóstico firme a tres meses</strong>, que era lo que Operaciones más valoraba.</li>
+            <li>El mantenimiento no se mueve. Nadie escala. El maquilador ($480,000) nunca hizo falta.</li>
+          </ul>
+        </div>
+
+        <div class="late"><strong>Si vas tarde</strong>En el slide 19 usa solo la tercera pregunta: es el puente al compromiso.</div>
+      </section>
+
+      <!-- PASO 7 -->
+      <section class="step-panel" data-step="7">
+        <header class="panel-header">
+          <span class="block-tag">Paso 7 · 00:50 – 00:53</span>
+          <h2>Compromiso: un estándar</h2>
+          <div class="meta"><span class="meta-pill">3 minutos</span><span class="meta-pill">Chat</span></div>
+        </header>
+
+        <div class="deck-sync">
+          <div><div class="deck-sync-label">Deck</div><div class="deck-sync-slides">Slide 20</div></div>
+          <div class="deck-sync-titles">Un estándar, no una buena intención</div>
+        </div>
+
+        <p class="slide-cue"><span>→ Deck slide 20</span> Compromiso <em>· ~3′</em></p>
+        <div class="say">
+          <p class="say-label">Guion · pedir el compromiso</p>
+          <p>Esa última pregunta nos lleva al compromiso. A nivel gerencial, un compromiso no es una buena intención personal, del tipo «voy a escuchar más». Es un estándar de trabajo que sus equipos puedan adoptar con otra área.</p>
+          <p>En pantalla tienen un ejemplo: «Ningún cambio de plan sin pronóstico firme y sin definir quién absorbe el costo». Escriban el suyo en el chat, en una línea.</p>
+        </div>
+        <div class="copy-block">
+          <div class="copy-meta"><span class="copy-time">Chat · compromiso</span><button type="button" class="copy-btn">Copiar</button></div>
+          <p class="copy-text">Compromiso: escriban en una línea UN estándar de trabajo que sus equipos puedan adoptar con otra área a partir del lunes. Ejemplo: «Ningún cambio de plan sin pronóstico firme y sin definir quién absorbe el costo».</p>
+        </div>
+        <p class="stage">Da 60–90″. Lee tres o cuatro en voz alta.</p>
+        <div class="say">
+          <p class="say-label">Guion · al leer cada compromiso</p>
+          <p>[Nombre]: «[compromiso]». Eso se puede revisar el lunes.</p>
+        </div>
+        <div class="say">
+          <p class="say-label">Guion · si un compromiso es vago («comunicarme mejor»)</p>
+          <p>¿Cómo sabría tu equipo que se está cumpliendo?</p>
+        </div>
+        <div class="trigger-box">
+          <p class="trigger-label">Frase ancla · leer lento</p>
+          <p>Un estándar, no una buena intención.</p>
+        </div>
+
+        <div class="late"><strong>Si vas tarde</strong>Lee solo dos compromisos y pasa al slide 21.</div>
+      </section>
+
+      <!-- PASO 8 -->
+      <section class="step-panel" data-step="8">
+        <header class="panel-header">
+          <span class="block-tag">Paso 8 · 00:53 – 01:00</span>
+          <h2>Cómo trabaja Egregor y cierre</h2>
+          <div class="meta"><span class="meta-pill">7 minutos</span><span class="meta-pill">Sin nombres de clientes</span></div>
+        </header>
+
+        <div class="deck-sync">
+          <div><div class="deck-sync-label">Deck</div><div class="deck-sync-slides">Slides 21 → 24</div></div>
+          <div class="deck-sync-titles">Nueve módulos · Cuatro niveles · Cómo trabajamos · Gracias</div>
+        </div>
+
+        <div class="alert-coach">
+          <strong>Coach</strong>
+          Aquí pasas de facilitador a Egregor. Máximo cinco minutos de exposición y dos de preguntas. Terminar a tiempo es parte del mensaje.
+        </div>
+
+        <p class="slide-cue"><span>→ Deck slide 21</span> Nueve módulos <em>· ~1′30″</em></p>
+        <div class="say">
+          <p class="say-label">Guion · el programa</p>
+          <p>Les cuento qué acaban de vivir. Esta hora condensa cinco de los nueve módulos de Negociación Táctica y Empresarial: desarmar posiciones, diagnosticar intereses ocultos, construir criterios objetivos, diseñar opciones y gestionar su alternativa.</p>
+          <p>El programa completo sigue con cómo conducir la convergencia cuando hay mucho en juego, y tres módulos complementarios: la defensividad emocional, las asimetrías de poder y la alineación de varias partes con agendas en conflicto.</p>
+        </div>
+
+        <p class="slide-cue"><span>→ Deck slide 22</span> Cuatro niveles <em>· ~1′30″</em></p>
+        <div class="say">
+          <p class="say-label">Guion · niveles</p>
+          <p>El programa es el mismo para toda la organización; lo que cambia es el lente. Hoy vieron el nivel tres: gerentes de gerentes, negociando entre áreas, y nuestro módulo se llama Mediación Interfuncional.</p>
+          <p>El mismo método, en el nivel uno, es un conflicto entre compañeros de turno. En el nivel dos, un supervisor con su equipo o un proveedor. Y en el nivel cuatro, una decisión de política entre direcciones. Así toda la empresa habla el mismo idioma.</p>
+        </div>
+
+        <p class="slide-cue"><span>→ Deck slide 23</span> Cómo trabajamos <em>· ~1′30″</em></p>
+        <div class="say">
+          <p class="say-label">Guion · cómo trabajamos</p>
+          <p>Lo que más mueve la aguja es que los casos sean los suyos. Primero hacemos un diagnóstico: escuchamos a sus líderes y ubicamos dónde se estancan sus negociaciones, adentro y afuera.</p>
+          <p>Con eso construimos las sesiones en vivo, como la de hoy, con sus fricciones reales. Y cada módulo tiene material en plataforma: el caso, una autoevaluación, un artículo, una herramienta de trabajo y un plan de compromiso.</p>
+        </div>
+
+        <p class="slide-cue"><span>→ Deck slide 24</span> Gracias <em>· ~2′</em></p>
+        <div class="trigger-box">
+          <p class="trigger-label">Frase ancla · leer lento</p>
+          <p>De la posición al interés: la próxima reunión con otra área es la prueba.</p>
+        </div>
+        <div class="say">
+          <p class="say-label">Guion · cierre</p>
+          <p>Les dejo la pregunta con la que me encantaría seguir conversando con cada uno de ustedes: ¿dónde se estanca la negociación en su organización?</p>
+          <p>Gracias por su participación tan comprometida durante esta hora. ¿Preguntas?</p>
+        </div>
+        <p class="stage">Cierra a las 01:00 en punto, aunque queden preguntas: ofrece seguir la conversación por separado.</p>
+
+        <details class="ref">
+          <summary>Preguntas probables de los asistentes</summary>
+          <table class="obj-table">
+            <thead><tr><th>Si preguntan…</th><th>Responde…</th></tr></thead>
+            <tbody>
+              <tr><td>«¿Cuántas sesiones son?»</td><td>«El programa completo son nueve módulos: seis núcleo y tres complementarios. La versión mínima son ocho. En formatos cortos se quitan primero los complementarios; los seis núcleo se quedan.»</td></tr>
+              <tr><td>«¿Se adapta a mi industria?»</td><td>«Sí: el método es el mismo, y los casos se construyen con su realidad a partir del diagnóstico.»</td></tr>
+              <tr><td>«¿Sirve para varios niveles a la vez?»</td><td>«Sí. Es un solo programa con cuatro lentes, así que toda la organización habla el mismo idioma.»</td></tr>
+              <tr><td>«¿Cómo se sostiene el aprendizaje después?»</td><td>«Cada participante sale con un plan de compromiso, y el material de plataforma le permite practicar entre sesiones.»</td></tr>
+              <tr><td>Precio, fechas, métricas de retorno</td><td>No improvises cifras: «Lo vemos con gusto en una conversación aparte, con su contexto».</td></tr>
+            </tbody>
+          </table>
+        </details>
+      </section>
+
+      <footer class="nav-footer">
+        <button type="button" class="nav-btn prev" id="btnPrev" disabled>Anterior</button>
+        <span class="step-counter" id="stepCounter">Paso 1 de 9</span>
+        <button type="button" class="nav-btn next" id="btnNext">Siguiente</button>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var panels = document.querySelectorAll('.step-panel');
+      var total = panels.length;
+      var current = 0;
+      var navBtns = document.querySelectorAll('.step-nav button');
+      var btnPrev = document.getElementById('btnPrev');
+      var btnNext = document.getElementById('btnNext');
+      var stepCounter = document.getElementById('stepCounter');
+      var progressLabel = document.getElementById('progressLabel');
+      var progressFill = document.getElementById('progressFill');
+
+      if (location.protocol === 'file:') document.body.classList.add('is-local');
+
+      var roleLinks = {
+        'rol-a': new URL('roles/rol-a.html', location.href).href,
+        'rol-b': new URL('roles/rol-b.html', location.href).href,
+        'observador': new URL('roles/observador.html', location.href).href
+      };
+      document.querySelectorAll('.copy-text').forEach(function (el) {
+        el.textContent = el.textContent.replace(/\{(rol-a|rol-b|observador)\}/g, function (_, key) {
+          return roleLinks[key];
+        });
+      });
+
+      function goTo(step) {
+        current = Math.max(0, Math.min(total - 1, step));
+        panels.forEach(function (p) { p.classList.toggle('active', Number(p.dataset.step) === current); });
+        navBtns.forEach(function (b) { b.classList.toggle('active', Number(b.dataset.step) === current); });
+        btnPrev.disabled = current === 0;
+        btnNext.textContent = current === total - 1 ? 'Fin' : 'Siguiente';
+        var label = 'Paso ' + (current + 1) + ' de ' + total;
+        stepCounter.textContent = label;
+        progressLabel.textContent = label;
+        progressFill.style.width = ((current + 1) / total * 100) + '%';
+        window.scrollTo(0, 0);
+      }
+
+      navBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () { goTo(Number(btn.dataset.step)); });
+      });
+      btnPrev.addEventListener('click', function () { goTo(current - 1); });
+      btnNext.addEventListener('click', function () { if (current < total - 1) goTo(current + 1); });
+
+      document.querySelectorAll('.copy-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var text = btn.closest('.copy-block').querySelector('.copy-text').textContent;
+          navigator.clipboard.writeText(text).then(function () {
+            btn.textContent = 'Copiado';
+            btn.classList.add('copied');
+            setTimeout(function () {
+              btn.textContent = 'Copiar';
+              btn.classList.remove('copied');
+            }, 2000);
+          });
+        });
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' && current < total - 1) goTo(current + 1);
+        if (e.key === 'ArrowLeft' && current > 0) goTo(current - 1);
+      });
+    })();
+  </script>
+</body>
+</html>

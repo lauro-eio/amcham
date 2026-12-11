@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Observador — El pedido adelantado</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root { --ink:#1c2128; --muted:#5a6570; --bg:#f3f5f7; --paper:#fff; --line:#d9dee4; --accent:#047857; --soft:#ecfdf5; }
+    body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:var(--bg); line-height:1.55; }
+    .wrap { max-width: 44rem; margin: 0 auto; padding: 1.75rem 1.1rem 3rem; }
+    .brand { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-bottom:1.25rem; }
+    .brand img { height: 24px; width:auto; }
+    .brand span { font-size:.75rem; color:var(--muted); }
+    .badge { display:inline-block; font-size:.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#fff; background:var(--accent); padding:.25rem .6rem; border-radius:999px; }
+    h1 { font-size: 1.6rem; margin: .6rem 0 .25rem; letter-spacing:-.01em; }
+    .sub { color: var(--muted); margin: 0 0 1.5rem; }
+    h2 { font-size: 1.05rem; margin: 0 0 .6rem; }
+    .box { background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:1rem 1.15rem; margin-bottom:1rem; }
+    .box.key { background:var(--soft); border-color:#6ee7b7; border-left:4px solid var(--accent); }
+    .box ul, .box ol { margin:0; padding-left:1.15rem; }
+    .box li { margin-bottom:.4rem; }
+    .timeline { display:grid; grid-template-columns:auto 1fr; gap:.35rem 1rem; margin:0; }
+    .timeline dt { font-weight:700; color:var(--accent); }
+    .timeline dd { margin:0; }
+    table { width:100%; border-collapse:collapse; font-size:.93rem; }
+    th, td { text-align:left; padding:.5rem .4rem; border-top:1px solid var(--line); vertical-align:top; }
+    th { font-size:.72rem; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); border-top:none; }
+    td input { width:1.1rem; height:1.1rem; }
+    label { display:block; font-weight:600; font-size:.92rem; margin:.85rem 0 .3rem; }
+    label:first-of-type { margin-top:0; }
+    textarea { width:100%; min-height:3rem; font:inherit; font-size:.95rem; padding:.5rem .65rem; border:1px solid var(--line); border-radius:8px; resize:vertical; }
+    .hint { font-size:.82rem; color:var(--muted); margin:.6rem 0 0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="brand">
+      <img src="../../../assets/egregor-logo.png" alt="Egregor">
+      <span>Simulación · El pedido adelantado</span>
+    </div>
+
+    <span class="badge">Observador</span>
+    <h1>Tu trabajo: ver lo que ellos no ven</h1>
+    <p class="sub">No participas en la negociación. Escuchas, anotas y das la primera retroalimentación. No conoces la información privada de los roles: tampoco la necesitas.</p>
+
+    <div class="box">
+      <h2>Tiempos en la sala</h2>
+      <dl class="timeline">
+        <dt>0–4′</dt><dd>Mientras ellos se preparan, lee esta ficha y la tabla de abajo.</dd>
+        <dt>4–14′</dt><dd>Negociación. Silencio total: cámara encendida, micrófono apagado, anota.</dd>
+        <dt>14–18′</dt><dd>Tú abres la retroalimentación (2 min). Luego B le responde a A.</dd>
+      </dl>
+    </div>
+
+    <div class="box">
+      <h2>Datos que todos conocen</h2>
+      <ul>
+        <li>Un cliente clave (18% de la venta anual) pide adelantar 10,000 unidades del 26 de febrero al 15 de enero.</li>
+        <li>La Línea 2 tiene mantenimiento mayor programado del 5 al 16 de enero. La Línea 1 puede fabricar el producto, más lento.</li>
+        <li>Comercial (Rol A) se mide por ingreso facturado en el trimestre. Operaciones (Rol B) se mide por eficiencia de planta y tiene un tope trimestral de horas extra.</li>
+        <li>La Directora General pidió que lo resuelvan entre ellos, sin escalar.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>Qué observar · marca lo que veas</h2>
+      <table>
+        <thead><tr><th>Pilar</th><th>Señal</th><th>A</th><th>B</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1 · Personas</strong></td><td>Habla del problema (capacidad, fecha, costo), no de «cómo es tu área».</td><td><input type="checkbox" aria-label="A pilar 1"></td><td><input type="checkbox" aria-label="B pilar 1"></td></tr>
+          <tr><td><strong>2 · Intereses</strong></td><td>Pregunta «¿para qué?» o «¿qué te preocupa?» antes de proponer.</td><td><input type="checkbox" aria-label="A pilar 2"></td><td><input type="checkbox" aria-label="B pilar 2"></td></tr>
+          <tr><td><strong>3 · Opciones</strong></td><td>Pone sobre la mesa algo distinto a fecha o unidades (entregas parciales, costo, pronóstico…).</td><td><input type="checkbox" aria-label="A pilar 3"></td><td><input type="checkbox" aria-label="B pilar 3"></td></tr>
+          <tr><td><strong>4 · Criterios</strong></td><td>Usa un dato que ambos acepten, o nombra su alternativa sin amenazar.</td><td><input type="checkbox" aria-label="A pilar 4"></td><td><input type="checkbox" aria-label="B pilar 4"></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box">
+      <h2>Tus notas</h2>
+      <label for="n1">¿En qué minuto pasaron de la fecha al interés? (o «no pasó»)</label>
+      <textarea id="n1"></textarea>
+      <label for="n2">Una frase textual que cambió la conversación (para bien o para mal)</label>
+      <textarea id="n2"></textarea>
+      <label for="n3">¿Cómo terminó? Acuerdo con paquete · partieron la diferencia · sin acuerdo</label>
+      <textarea id="n3"></textarea>
+      <p class="hint">Tus notas no se guardan ni se envían.</p>
+    </div>
+
+    <div class="box key">
+      <h2>Tu retroalimentación · 2 minutos</h2>
+      <ol>
+        <li>Lo que vi funcionar: una cosa para A y una para B.</li>
+        <li>El pilar que más faltó, y en qué momento hubiera servido.</li>
+        <li>La frase textual que anotaste.</li>
+        <li>Luego pide a B que le diga a A: «¿Sentí que indagaste mis intereses, o que solo me imponías tu posición?»</li>
+      </ol>
+    </div>
+
+    <div class="box key">
+      <h2>Al volver a la sala principal</h2>
+      <p style="margin:0">Tú escribes en el chat <strong>una letra</strong> por tu sala: <strong>A</strong> = acuerdo con paquete · <strong>B</strong> = partieron la diferencia · <strong>C</strong> = sin acuerdo.</p>
+    </div>
+  </div>
+</body>
+</html>

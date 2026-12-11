@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>AmCham — client hub</title>
+  <style>
+    :root { --ink:#1c2128; --muted:#5a6570; --bg:#f3f5f7; --accent:#9e1b2e; --line:#d2d8de; --paper:#fff; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, sans-serif; color:var(--ink); background:var(--bg); line-height:1.55; min-height:100vh; }
+    .wrap { max-width:40rem; margin:0 auto; padding:2.25rem 1.25rem 3rem; }
+    .brand { display:flex; align-items:center; gap:0.75rem; margin-bottom:1rem; }
+    .brand img { height:28px; width:auto; }
+    .badge { font-size:0.72rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent); }
+    h1 { font-size:1.75rem; margin:0.5rem 0 0.75rem; }
+    .lede { color:var(--muted); margin:0 0 1.5rem; }
+    .empty { padding:1rem 1.1rem; background:var(--paper); border:1px dashed var(--line); border-radius:8px; color:var(--muted); }
+    .note { margin-top:1.5rem; font-size:0.85rem; color:var(--muted); }
+    code { font-size:0.9em; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="brand">
+      <img src="assets/egregor-logo.png" alt="Egregor" />
+    </div>
+    <p class="badge">AmCham · client hub</p>
+    <h1>Engagements</h1>
+    <p class="lede">Published <code>html</code> / <code>both</code> only. Document <code>egregor</code> and <code>local</code> in README. Default mark: Egregor (<code>site/assets/egregor-logo.png</code>).</p>
+    <div class="empty" style="border-style:solid;color:var(--ink)">
+      <strong><a href="workshops/negociacion-tactica/" style="color:var(--accent)">Negociación Táctica y Empresarial</a></strong> · <code>html</code><br>
+      <span style="color:var(--muted);font-size:0.9rem">Nivel 3 · Mediación Interfuncional · demo en línea de 60 min · deck, guía del facilitador y fichas de rol</span>
+    </div>
+    <p class="note">Layout: <code>special-projects/POLICIES.md</code> · Vercel serves <code>site/</code>.</p>
+  </div>
+</body>
+</html>

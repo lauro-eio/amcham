@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Rol B · Gerente de Operaciones — El pedido adelantado</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root { --ink:#1c2128; --muted:#5a6570; --bg:#f3f5f7; --paper:#fff; --line:#d9dee4; --accent:#1d4ed8; --soft:#eff6ff; --private:#fef3c7; --private-line:#f59e0b; }
+    body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:var(--bg); line-height:1.55; }
+    .wrap { max-width: 44rem; margin: 0 auto; padding: 1.75rem 1.1rem 3rem; }
+    .brand { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-bottom:1.25rem; }
+    .brand img { height: 24px; width:auto; }
+    .brand span { font-size:.75rem; color:var(--muted); }
+    .badge { display:inline-block; font-size:.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#fff; background:var(--accent); padding:.25rem .6rem; border-radius:999px; }
+    h1 { font-size: 1.6rem; margin: .6rem 0 .25rem; letter-spacing:-.01em; }
+    .sub { color: var(--muted); margin: 0 0 1.5rem; }
+    h2 { font-size: 1.05rem; margin: 0 0 .6rem; }
+    .box { background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:1rem 1.15rem; margin-bottom:1rem; }
+    .box.private { background:var(--private); border-color:var(--private-line); border-left:4px solid var(--private-line); }
+    .box.position { background:var(--soft); border-color:#93c5fd; }
+    .box ul { margin:0; padding-left:1.15rem; }
+    .box li { margin-bottom:.4rem; }
+    .quote { font-size:1.1rem; font-weight:600; margin:0; }
+    .timeline { display:grid; grid-template-columns:auto 1fr; gap:.35rem 1rem; margin:0; }
+    .timeline dt { font-weight:700; color:var(--accent); }
+    .timeline dd { margin:0; }
+    details summary { cursor:pointer; font-weight:600; }
+    details[open] summary { margin-bottom:.6rem; }
+    label { display:block; font-weight:600; font-size:.92rem; margin:.85rem 0 .3rem; }
+    label:first-of-type { margin-top:0; }
+    textarea { width:100%; min-height:3.2rem; font:inherit; font-size:.95rem; padding:.5rem .65rem; border:1px solid var(--line); border-radius:8px; resize:vertical; }
+    .hint { font-size:.82rem; color:var(--muted); margin:.6rem 0 0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="brand">
+      <img src="../../../assets/egregor-logo.png" alt="Egregor">
+      <span>Simulación · El pedido adelantado</span>
+    </div>
+
+    <span class="badge">Rol B</span>
+    <h1>Ricardo Salinas · Gerente de Operaciones</h1>
+    <p class="sub">Diriges a dos jefes de turno y al jefe de mantenimiento. No tienes autoridad sobre Comercial, y Comercial no la tiene sobre ti.</p>
+
+    <div class="box">
+      <h2>Tiempos en la sala</h2>
+      <dl class="timeline">
+        <dt>0–4′</dt><dd>Lee esta ficha en silencio y llena tu mapa (abajo).</dd>
+        <dt>4–14′</dt><dd>Negociación. Comercial abre; tú respondes con tu posición.</dd>
+        <dt>14–18′</dt><dd>Retroalimentación: primero habla el Observador. Luego tú le dices a Comercial si sentiste que indagó tus intereses.</dd>
+      </dl>
+    </div>
+
+    <details class="box">
+      <summary>Datos que todos conocen</summary>
+      <ul>
+        <li>Un cliente clave (18% de la venta anual) pide adelantar 10,000 unidades del 26 de febrero al 15 de enero.</li>
+        <li>La Línea 2 tiene mantenimiento mayor programado del 5 al 16 de enero. La Línea 1 puede fabricar el producto, más lento.</li>
+        <li>Comercial se mide por ingreso facturado en el trimestre. Operaciones se mide por eficiencia de planta y tiene un tope trimestral de horas extra.</li>
+        <li>Correo de la Directora General: «Resuélvanlo entre ustedes antes del viernes. No quiero que esto me llegue escalado.»</li>
+      </ul>
+    </details>
+
+    <div class="box position">
+      <h2>Tu posición inicial</h2>
+      <p class="quote">«Imposible. El mantenimiento no se mueve. Entrego el 26 de febrero, como se pactó.»</p>
+    </div>
+
+    <div class="box private">
+      <h2>Lo que solo tú sabes</h2>
+      <ul>
+        <li>El mantenimiento <strong>no se puede mover</strong>: otro cliente hace una auditoría de certificación en febrero y exige la línea revisada. Además es un tema de seguridad.</li>
+        <li>La Línea 1 puede fabricar <strong>hasta 4,500 unidades antes del 16 de enero</strong> con tiempo extra. Costo aproximado: <strong>$120,000 MXN</strong>.</li>
+        <li>Ya vas al <strong>90% de tu tope trimestral</strong> de horas extra. Si lo rebasas, cuenta en tu evaluación.</li>
+        <li>Desde el 19 de enero, con la Línea 2 de vuelta, puedes sacar las unidades restantes en unas dos semanas.</li>
+        <li>Lo que más te desgasta: Comercial cambió el plan tres veces el último trimestre, sin aviso. Un <strong>pronóstico firme</strong> te ahorraría más que cualquier tiempo extra.</li>
+      </ul>
+    </div>
+
+    <div class="box private">
+      <h2>Tu alternativa si no hay acuerdo (MAAN)</h2>
+      <p style="margin:0">Mantener la fecha pactada (26 de febrero). Riesgo: que la Directora te vea como «el que no colabora» y que Comercial termine escalando de todos modos.</p>
+    </div>
+
+    <div class="box private">
+      <h2>Tu límite</h2>
+      <p style="margin:0">No mueves el mantenimiento. No pagas tiempo extra con tu presupuesto sin una compensación.</p>
+    </div>
+
+    <div class="box">
+      <h2>Cómo jugar tu rol</h2>
+      <ul>
+        <li>Si Comercial solo presiona con la fecha o apela a la urgencia, <strong>mantén tu postura</strong>.</li>
+        <li>Cede terreno poco a poco solo cuando te pregunte por tus restricciones, traiga datos o proponga intercambios.</li>
+        <li>Prohibido escalar a la Directora. No leas esta ficha en voz alta.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>Tu mapa de preparación · 4 minutos</h2>
+      <label for="m1">Mi interés real (no mi posición)</label>
+      <textarea id="m1"></textarea>
+      <label for="m2">Lo que creo que le importa a Comercial</label>
+      <textarea id="m2"></textarea>
+      <label for="m3">Tres cosas que podría pedir a cambio</label>
+      <textarea id="m3"></textarea>
+      <label for="m4">Mi límite y mi alternativa si no hay acuerdo</label>
+      <textarea id="m4"></textarea>
+      <p class="hint">Este mapa es solo para ti: no se guarda ni se envía.</p>
+    </div>
+  </div>
+</body>
+</html>
